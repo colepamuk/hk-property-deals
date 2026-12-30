@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hong Kong 2026 deals</title>
+<meta name="claude:search" content="A tracker of 2026 Hong Kong commercial property transactions across office, retail, industrial, hotel, student housing, en bloc residential and development sites, with vendor, buyer, price, area and price per square foot. It includes market commentary, a receivership tracker, key leasing deals and a pipeline of assets for sale. The layout is a newspaper-style report with figures, bars and a sortable, filterable deal table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f8);--panel:light-dark(#ffffff,#0b2f3d);--rule:light-dark(#b9d7e1,#1d4a5a);--mute:light-dark(#3e5f6b,#9fc0cb);--hot:#ff2e7e;--bar:light-dark(#06222e,#7fd3ec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:16px}
+h3{font-size:19px;margin-bottom:8px}
+small{color:var(--mute);font-size:13px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:#06222e;color:#e6f4f8}
+.dark small,.dark .lede{color:#9fc0cb}
+.lede{font-size:18px;max-width:68ch;margin:18px 0 0;color:var(--mute)}
+nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);position:sticky;top:0;z-index:5}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--hot)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#1d4a5a;margin-top:26px}
+.k{background:#06222e;padding:16px 16px 14px;display:grid;gap:2px}
+.k b{font-family:"Space Grotesk";font-size:clamp(26px,3vw,36px);color:#fff;font-weight:500}
+.k b:first-child{color:#fff}
+.k:nth-child(3) b{color:var(--hot)}
+.k span{font-size:14px;color:#cfe5ec}
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(127,211,236,.18)}
+.bl{font-size:14px;line-height:1.3}
+.bl small{display:block}
+.bt{height:12px;background:rgba(127,211,236,.15)}
+.bt i{display:block;height:100%;background:#7fd3ec}
+.bar:first-of-type .bt i{background:var(--hot)}
+.bar b{font-family:"Space Grotesk";font-weight:500;font-size:15px;white-space:nowrap}
+.light .bar{border-bottom-color:var(--rule)}
+.light .bt{background:light-dark(#c4e2ec,#123f4f)}.light .bt i{background:var(--bar)}
+.light .bar:first-of-type .bt i{background:var(--hot)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.c{background:var(--panel);padding:20px;border:1px solid var(--rule)}
+.c ul{margin:0;padding-left:18px}.c li{margin:0 0 8px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.tools input,.tools select{font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+.tools input{flex:1 1 240px}
+.tools input:focus-visible,.tools select:focus-visible,th button:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
+.count{align-self:center;color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{position:sticky;top:0;background:var(--panel);font-weight:600;white-space:nowrap}
+th button{all:unset;cursor:pointer;min-height:28px}
+th button[aria-sort=ascending]::after{content:" ↑"}th button[aria-sort=descending]::after{content:" ↓"}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.deals td:nth-child(3){min-width:200px}.deals td:nth-child(5),.deals td:nth-child(6){min-width:180px}.deals td:last-child{min-width:280px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;background:light-dark(#06222e,#7fd3ec);color:light-dark(#fff,#06222e);white-space:nowrap}
+.flag{color:var(--hot);font-weight:600}
+.dl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--hot);color:#fff;font-weight:600;text-decoration:none}.dl:hover,.dl:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.new{display:inline-block;font:700 11px/1 Inter,sans-serif;letter-spacing:.06em;padding:3px 6px 2px;background:var(--hot);color:#fff;vertical-align:2px}
+.new.upd{background:transparent;color:var(--hot);box-shadow:inset 0 0 0 1.5px var(--hot)}
+.tools label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--rule);background:var(--panel);cursor:pointer}
+.tools label input{width:18px;height:18px;min-height:0;flex:none;accent-color:var(--hot)}
+.wide td{min-width:150px}.wide td:last-child{min-width:300px}
+details{margin-top:14px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start;min-width:0!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(/[↑↓]/g,'').trim()||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band dark">
+  <div class="wrap hero">
+    <div>
+      <small>Hong Kong commercial property · 2026 deals tracker · updated 30 Dec 2026</small>
+      <p style="margin:10px 0 0"><span class="new">NEW</span> added in the last 7 days · <span class="new upd">UPDATED</span> status changed in the last 7 days · __NNEW__ items flagged</p>
+      <p style="margin:12px 0 0"><a class="dl" href="https://colepamuk.github.io/hk-property-deals/HK_2026_Commercial_Transactions.xlsx" download>Download the Excel file ↓</a></p>
+      <h1 style="margin-top:10px">Distressed sellers set prices; end-users and student housing bought</h1>
+      <p class="lede">__HEADLINE__</p>
+      <div class="kpis">__KPIS__</div>
+    </div>
+    <div>
+      <h3 style="color:#fff">The ten largest 2026 deals in this tracker</h3>
+      <small>HK$ price; includes agreed and pending deals</small>
+      <div style="margin-top:8px">__TOP__</div>
+    </div>
+  </div>
+</header>
+<nav class="scroll" aria-label="Sections">
+  <a href="#deals">Deals</a><a href="#commentary">Commentary</a><a href="#receiverships">Receiverships</a><a href="#for-sale">For sale &amp; upcoming</a><a href="#leasing">Leasing</a><a href="#method">Method</a>
+</nav>
+<section class="band light" id="deals">
+  <div class="wrap">
+    <h2>All __N__ transactions</h2>
+    <div class="hero" style="margin-bottom:22px">
+      <div><h3>Disclosed value by sector</h3><div>__BARS__</div></div>
+      <p style="margin:0;color:var(--mute)">Click a column to sort; search covers every field. <span class="flag">psf*</span> marks a figure we calculated as price ÷ area. Otherwise psf is as reported. Area bases (GFA, saleable, lettable) differ between deals, so compare with care. Full details are in the Excel file.</p>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search buyer, vendor, building, district…" aria-label="Search deals">
+      <select id="sec" aria-label="Sector"><option value="">All sectors</option></select>
+      <label><input type="checkbox" id="onlynew"> New &amp; updated only</label>
+      <span class="count" id="cnt"></span>
+    </div>
+    <div class="scroll"><table class="stack deals" id="t">
+      <thead><tr>
+        <th><button data-k="sector">Sector</button></th><th><button data-k="date">Date</button></th><th><button data-k="property">Property</button></th>
+        <th><button data-k="price">Price HK$m</button></th><th><button data-k="vendor">Vendor</button></th><th><button data-k="buyer">Buyer</button></th>
+        <th><button data-k="area">Area sq ft</button></th><th><button data-k="psf">HK$ psf</button></th><th>Details</th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+  </div>
+</section>
+<section class="band" id="commentary" style="background:var(--bg)">
+  <div class="wrap">
+    <h2>Market commentary</h2>
+    <div class="cgrid">__COMM__</div>
+  </div>
+</section>
+<section class="band" id="receiverships" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Receivership and distress tracker</h2>
+    <p style="margin:-6px 0 16px;color:var(--mute)">Completed receiver sales, live receiverships, open tenders, and other updates such as the change of receivers at Evergrande's former Wan Chai headquarters.</p>
+    <div class="scroll"><table class="stack wide"><thead><tr><th>Stage</th><th>Property</th><th>Owner / lender</th><th>Receivers</th><th>Price</th><th>Latest update</th></tr></thead><tbody>__REC__</tbody></table></div>
+  </div>
+</section>
+<section class="band" id="for-sale" style="background:var(--bg)">
+  <div class="wrap">
+    <h2>For sale and upcoming: government tenders and large assets on the market</h2>
+    <div class="scroll"><table class="stack wide"><thead><tr><th>Seller type</th><th>Asset</th><th>Size</th><th>Guide</th><th>Timing</th><th>Notes</th></tr></thead><tbody>__SALE__</tbody></table></div>
+  </div>
+</section>
+<section class="band" id="leasing" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Key leasing deals</h2>
+    <div class="scroll"><table class="stack wide"><thead><tr><th>Sector</th><th>Date</th><th>Tenant</th><th>Property</th><th>Area</th><th>Notes</th></tr></thead><tbody>__LEASE__</tbody></table></div>
+  </div>
+</section>
+<footer class="band dark" id="method">
+  <div class="wrap">
+    <h3 style="color:#fff">Method and caveats</h3>
+    <p>Compiled from press and agency research found by web search: SCMP, Mingtiandi, The Standard, EdgeProp, HKEX/SGX filings, Lands Department, Bloomberg, JLL, CBRE, Colliers, Cushman &amp; Wakefield, Knight Frank, Savills, HVS and Centaline. Source pages could not be opened directly, so figures are as reported in search results; where sources disagree, the row says so. Some deals are agreed but not completed. This is not a complete Land Registry record, and small strata deals appear only as examples. Check key figures against filings or the Land Registry before relying on them.</p>
+  </div>
+</footer>
+<script>
+{
+const D = __DATA__;
+const tb = document.querySelector('#t tbody'), q = document.getElementById('q'), sec = document.getElementById('sec'), cnt = document.getElementById('cnt');
+const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f = (n, d) => n == null ? '' : Number(n).toLocaleString('en-US', {maximumFractionDigits: d});
+[...new Set(D.map(d => d.sector))].forEach(s => sec.insertAdjacentHTML('beforeend', `<option>${e(s)}</option>`));
+let key = null, dir = 1;
+function draw() {
+  const t = q.value.trim().toLowerCase(), s = sec.value, nw = document.getElementById('onlynew').checked;
+  let rows = D.filter(d => (!s || d.sector === s) && (!nw || d.badge) && (!t || Object.values(d).join(' ').toLowerCase().includes(t)));
+  if (key) rows.sort((a, b) => { const x = a[key], y = b[key]; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
+  tb.innerHTML = rows.map(d => `<tr>
+    <td><span class="tag">${e(d.sector)}</span></td><td>${e(d.date)}</td>
+    <td>${d.badge === 'new' ? '<span class="new">NEW</span> ' : d.badge === 'updated' ? '<span class="new upd">UPDATED</span> ' : ''}<b>${e(d.property)}</b><br><small>${e(d.district)} · ${e(d.interest)}</small></td>
+    <td class="n"><b>${f(d.price, 1)}</b></td><td>${e(d.vendor)}</td><td>${e(d.buyer)}</td>
+    <td class="n">${f(d.area, 0)}${d.area ? `<br><small>${e(d.area_basis)}</small>` : ''}</td>
+    <td class="n">${f(d.psf, 0)}${d.psf && String(d.psf_basis).startsWith('derived') ? '<span class="flag">*</span>' : ''}${d.per_unit ? `<br><small>${e(d.per_unit)}</small>` : ''}</td>
+    <td>${e(d.notes)}<br><small>${e(d.status)} · ${e(d.source)}</small></td></tr>`).join('');
+  cnt.textContent = `${rows.length} of ${D.length} deals`;
+}
+document.querySelectorAll('th button').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.k; dir = key === k ? -dir : (['price','area','psf'].includes(k) ? -1 : 1); key = k;
+  document.querySelectorAll('th button').forEach(x => x.removeAttribute('aria-sort'));
+  b.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending'); draw();
+}));
+q.addEventListener('input', draw); sec.addEventListener('change', draw); document.getElementById('onlynew').addEventListener('change', draw);
+draw();
+}
+</script>
+</body>
+</html>
