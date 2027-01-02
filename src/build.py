@@ -12,7 +12,7 @@ for d in DEALS:
 
 # NEW / UPDATED badges: anything added or changed in the 7 days up to UPDATED.
 from datetime import date, timedelta
-UPDATED = date(2026, 12, 31)
+UPDATED = date(2027, 1, 2)
 CUTOFF = (UPDATED - timedelta(days=6)).isoformat()
 for lst in (DEALS, RECEIVERSHIP, LEASING, FOR_SALE):
     for x in lst:
@@ -175,7 +175,7 @@ wb.move_sheet("Market commentary", offset=-(len(wb.sheetnames)-2))
 notes = wb.create_sheet("Notes & method")
 notes.column_dimensions["A"].width = 130
 for line in [
-  "Scope: Hong Kong office, retail and industrial deals from 2026, plus hotels, student housing, serviced apartments, en bloc residential and development sites. Compiled 16 Dec 2026; updated daily (last 31 Dec 2026).",
+  "Scope: Hong Kong office, retail and industrial deals from 2026, plus hotels, student housing, serviced apartments, en bloc residential and development sites. Compiled 16 Dec 2026; updated daily (last 2 Jan 2027).",
   "Sources: press and agency research (SCMP, Mingtiandi, The Standard, EdgeProp, HKEX/SGX filings, Lands Department, Centaline, JLL, CBRE, Colliers, Cushman & Wakefield, Knight Frank, Savills, HVS), found via web search. Paywalled and research PDFs could not be opened directly, so the figures are as reported in search results.",
   "psf basis: 'reported' = figure quoted by press or agents; 'derived' = price divided by reported area, calculated here. Area bases differ (GFA, saleable, lettable), so compare psf with care.",
   "Status: several deals are agreed but not completed (e.g. NEO, Grand Ming/AWS); the Kwai Chung Cargo Consolidation Complex deal is still under negotiation.",
