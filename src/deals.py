@@ -685,3 +685,6 @@ _l(sector="Office", date="Q1 2024", tenant="OCBC", property="AIRSIDE, Kai Tak", 
    area="about 73,000 sq ft", notes="Relocation from 161 Queen's Road Central.", source="Knight Frank Hong Kong monthly, 2024")
 _l(sector="Office", date="Early 2024", tenant="Registration and Electoral Office", property="Standard Chartered Tower, Kwun Tong", district="Kwun Tong",
    area="about 63,000 sq ft (full floor)", notes="", source="Knight Frank Hong Kong monthly, Feb 2024")
+FOR_SALE.insert(1, dict(group="Government", item="Chai Wan Inland Lot 186, electric vehicle fast-charging station site", kind="Government tender (EV charging)",
+    size="Not stated in sources found", guide="Not published", timing="Tender closes 12:00 noon, 12 Mar 2027",
+    notes="Small specialist site; part of the government's EV charging rollout.", source="Lands Department website", added="2027-01-02"))
