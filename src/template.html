@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hong Kong 2026 deals</title>
-<meta name="claude:search" content="A tracker of 2026 Hong Kong commercial property transactions across office, retail, industrial, hotel, student housing, en bloc residential and development sites, with vendor, buyer, price, area and price per square foot. It includes market commentary, a receivership tracker, key leasing deals and a pipeline of assets for sale. The layout is a newspaper-style report with figures, bars and a sortable, filterable deal table.">
+<title>Hong Kong 2026–27 deals</title>
+<meta name="claude:search" content="A tracker of 2026 and 2027 Hong Kong commercial property transactions across office, retail, industrial, hotel, student housing, en bloc residential and development sites, with vendor, buyer, price, area and price per square foot. It includes market commentary, a receivership tracker, key leasing deals and a pipeline of assets for sale. The layout is a newspaper-style report with figures, bars and a sortable, filterable deal table.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -77,7 +77,7 @@ footer{font-size:14px;color:var(--mute)}
 <header class="band dark">
   <div class="wrap hero">
     <div>
-      <small>Hong Kong commercial property · 2026 deals tracker · updated 2 Jan 2027</small>
+      <small>Hong Kong commercial property · 2026–27 deals tracker · updated 2 Jan 2027</small>
       <p style="margin:10px 0 0"><span class="new">NEW</span> added in the last 7 days · <span class="new upd">UPDATED</span> status changed in the last 7 days · __NNEW__ items flagged</p>
       <p id="dlp" hidden style="margin:12px 0 0"><a class="dl" href="https://colepamuk.github.io/hk-property-deals/HK_2026_Commercial_Transactions.xlsx" download>Download the Excel file ↓</a></p><script>if(location.hostname.endsWith('github.io'))document.getElementById('dlp').hidden=false</script>
       <h1 style="margin-top:10px">Distressed sellers set prices; end-users and student housing bought</h1>
@@ -98,11 +98,12 @@ footer{font-size:14px;color:var(--mute)}
   <div class="wrap">
     <h2>All __N__ transactions</h2>
     <div class="hero" style="margin-bottom:22px">
-      <div><h3>Disclosed value by sector</h3><div>__BARS__</div></div>
+      <div><h3>Disclosed value by sector, 2026</h3><div>__BARS__</div></div>
       <p style="margin:0;color:var(--mute)">Click a column to sort; search covers every field. <span class="flag">psf*</span> marks a figure we calculated as price ÷ area. Otherwise psf is as reported. Area bases (GFA, saleable, lettable) differ between deals, so compare with care. Full details are in the Excel file.</p>
     </div>
     <div class="tools">
       <input id="q" type="search" placeholder="Search buyer, vendor, building, district…" aria-label="Search deals">
+      <select id="yr" aria-label="Year"><option value="">All years</option>__YEAROPTS__</select>
       <select id="sec" aria-label="Sector"><option value="">All sectors</option></select>
       <label><input type="checkbox" id="onlynew"> New &amp; updated only</label>
       <span class="count" id="cnt"></span>
@@ -156,8 +157,8 @@ const f = (n, d) => n == null ? '' : Number(n).toLocaleString('en-US', {maximumF
 [...new Set(D.map(d => d.sector))].forEach(s => sec.insertAdjacentHTML('beforeend', `<option>${e(s)}</option>`));
 let key = null, dir = 1;
 function draw() {
-  const t = q.value.trim().toLowerCase(), s = sec.value, nw = document.getElementById('onlynew').checked;
-  let rows = D.filter(d => (!s || d.sector === s) && (!nw || d.badge) && (!t || Object.values(d).join(' ').toLowerCase().includes(t)));
+  const t = q.value.trim().toLowerCase(), s = sec.value, y = document.getElementById('yr').value, nw = document.getElementById('onlynew').checked;
+  let rows = D.filter(d => (!s || d.sector === s) && (!y || String(d.year) === y) && (!nw || d.badge) && (!t || Object.values(d).join(' ').toLowerCase().includes(t)));
   if (key) rows.sort((a, b) => { const x = a[key], y = b[key]; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
   tb.innerHTML = rows.map(d => `<tr>
     <td><span class="tag">${e(d.sector)}</span></td><td>${e(d.date)}</td>
@@ -173,7 +174,7 @@ document.querySelectorAll('th button').forEach(b => b.addEventListener('click', 
   document.querySelectorAll('th button').forEach(x => x.removeAttribute('aria-sort'));
   b.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending'); draw();
 }));
-q.addEventListener('input', draw); sec.addEventListener('change', draw); document.getElementById('onlynew').addEventListener('change', draw);
+q.addEventListener('input', draw); sec.addEventListener('change', draw); document.getElementById('onlynew').addEventListener('change', draw); document.getElementById('yr').addEventListener('change', draw);
 draw();
 }
 </script>

@@ -6,9 +6,11 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
 ORDER = ["Office", "Retail", "Industrial", "Hotel", "Student housing", "Serviced apartments", "Residential en bloc", "Development site"]
-DEALS.sort(key=lambda d: (ORDER.index(d["sector"]), -(d["price"] or 0)))
 for d in DEALS:
     d.setdefault("per_unit", "")
+    d.setdefault("year", 2026)   # deals signed in 2027 carry year=2027
+YEARS = sorted({d["year"] for d in DEALS} | {2026, 2027}, reverse=True)
+DEALS.sort(key=lambda d: (-d["year"], ORDER.index(d["sector"]), -(d["price"] or 0)))
 
 # NEW / UPDATED badges: anything added or changed in the 7 days up to UPDATED.
 from datetime import date, timedelta
@@ -90,7 +92,7 @@ def fmt_price(p):
 # ---------------- Excel ----------------
 wb = Workbook()
 ws = wb.active; ws.title = "Transactions"
-cols = [("New?",10),("Sector",14),("Date",18),("Property",42),("District",20),("Interest / asset",34),("Vendor",40),("Buyer",40),
+cols = [("New?",10),("Year",8),("Sector",14),("Date",18),("Property",42),("District",20),("Interest / asset",34),("Vendor",40),("Buyer",40),
         ("Price (HK$m)",13),("Area (sq ft)",13),("Area basis",28),("HK$ psf",11),("psf basis",22),("Per key / bed",20),
         ("Status",18),("Key details",70),("Sources",34)]
 ink = "06222E"; pink = "FF2E7E"
@@ -104,43 +106,56 @@ for i,(c,w) in enumerate(cols,1):
 sect_fill = {"Office":"DFF1F7","Retail":"FDE7EF","Industrial":"EDEDED","Hotel":"FFF4DE","Student housing":"E8F5E9",
              "Serviced apartments":"EFE9FA","Residential en bloc":"EFE9FA","Development site":"E3ECF7"}
 for d in DEALS:
-    ws.append([d["badge"].upper(), d["sector"], d["date"], d["property"], d["district"], d["interest"], d["vendor"], d["buyer"],
+    ws.append([d["badge"].upper(), d["year"], d["sector"], d["date"], d["property"], d["district"], d["interest"], d["vendor"], d["buyer"],
                d["price"], d["area"], d["area_basis"], d["psf"], d["psf_basis"], d["per_unit"], d["status"], d["notes"], d["source"]])
     r = ws.max_row
     for c in range(1, len(cols)+1):
         cell = ws.cell(row=r, column=c)
         cell.alignment = Alignment(wrap_text=True, vertical="top"); cell.border = Border(bottom=thin)
-    ws.cell(row=r, column=2).fill = PatternFill("solid", fgColor=sect_fill[d["sector"]])
+    ws.cell(row=r, column=3).fill = PatternFill("solid", fgColor=sect_fill[d["sector"]])
     if d["badge"]: ws.cell(row=r, column=1).font = Font(bold=True, color=pink)
-    ws.cell(row=r, column=9).number_format = '#,##0.0'
-    ws.cell(row=r, column=10).number_format = '#,##0'
-    ws.cell(row=r, column=12).number_format = '#,##0'
-ws.freeze_panes = "E2"
+    ws.cell(row=r, column=10).number_format = '#,##0.0'
+    ws.cell(row=r, column=11).number_format = '#,##0'
+    ws.cell(row=r, column=13).number_format = '#,##0'
+ws.freeze_panes = "F2"
 ws.auto_filter.ref = f"A1:{get_column_letter(len(cols))}{ws.max_row}"
 ws.row_dimensions[1].height = 30
 
 # Summary sheet with formulas
 sm = wb.create_sheet("Summary by sector")
-sm.append(["Sector", "No. of deals", "Total disclosed value (HK$m)", "Largest deal (HK$m)"])
-for c in range(1,5):
+hdr = ["Sector"]
+for y in YEARS: hdr += [f"{y} deals", f"{y} value (HK$m)", f"{y} largest (HK$m)"]
+sm.append(hdr)
+NC = len(hdr)
+for c in range(1,NC+1):
     sm.cell(row=1,column=c).font = Font(bold=True, color="FFFFFF"); sm.cell(row=1,column=c).fill = hdr_fill
 n = ws.max_row
+Y, S, P = f"Transactions!$B$2:$B${n}", f"Transactions!$C$2:$C${n}", f"Transactions!$J$2:$J${n}"
 for s in ORDER:
     r = sm.max_row + 1
-    sm.append([s, f'=COUNTIF(Transactions!$B$2:$B${n},A{r})', f'=SUMIF(Transactions!$B$2:$B${n},A{r},Transactions!$I$2:$I${n})',
-               f'=MAXIFS(Transactions!$I$2:$I${n},Transactions!$B$2:$B${n},A{r})'])
-    sm.cell(row=r,column=3).number_format = '#,##0'; sm.cell(row=r,column=4).number_format = '#,##0'
+    row = [s]
+    for y in YEARS:
+        row += [f'=COUNTIFS({S},$A{r},{Y},{y})', f'=SUMIFS({P},{S},$A{r},{Y},{y})', f'=_xlfn.MAXIFS({P},{S},$A{r},{Y},{y})']
+    sm.append(row)
+    for c in range(2,NC+1):
+        if (c-2) % 3: sm.cell(row=r,column=c).number_format = '#,##0'
 r = sm.max_row + 1
-sm.append(["Total", f"=SUM(B2:B{r-1})", f"=SUM(C2:C{r-1})", f"=MAX(D2:D{r-1})"])
-for c in range(1,5): sm.cell(row=r,column=c).font = Font(bold=True)
-sm.cell(row=r,column=3).number_format = '#,##0'; sm.cell(row=r,column=4).number_format = '#,##0'
-for col,w in zip("ABCD",(22,14,28,20)): sm.column_dimensions[col].width = w
+tot = ["Total"]
+for k in range(len(YEARS)):
+    cl = [get_column_letter(2+3*k+m) for m in range(3)]
+    tot += [f"=SUM({cl[0]}2:{cl[0]}{r-1})", f"=SUM({cl[1]}2:{cl[1]}{r-1})", f"=MAX({cl[2]}2:{cl[2]}{r-1})"]
+sm.append(tot)
+for c in range(1,NC+1):
+    sm.cell(row=r,column=c).font = Font(bold=True)
+    if c > 1 and (c-2) % 3: sm.cell(row=r,column=c).number_format = '#,##0'
+sm.column_dimensions["A"].width = 22
+for c in range(2,NC+1): sm.column_dimensions[get_column_letter(c)].width = 16
 sm.append([]); sm.append(["Note: totals only count deals with a disclosed price, and include agreed and in-negotiation deals. Mixed deals are filed under their main use."])
 
 # Commentary sheet
 cm = wb.create_sheet("Market commentary")
 cm.column_dimensions["A"].width = 130
-cm.append(["Hong Kong commercial property: 2026 market commentary (as at 16 Dec 2026)"]); cm["A1"].font = Font(bold=True, size=14, color=ink)
+cm.append(["Hong Kong commercial property: 2026 market commentary and 2027 outlook (as at 16 Dec 2026)"]); cm["A1"].font = Font(bold=True, size=14, color=ink)
 cm.append([HEADLINE]); cm["A2"].alignment = Alignment(wrap_text=True); cm["A2"].font = Font(italic=True)
 cm.append([])
 cm.append(["Key figures: " + " | ".join(f"{v} {l} ({s})" for v,l,s in KPIS)]); cm.cell(row=cm.max_row,column=1).alignment=Alignment(wrap_text=True)
@@ -175,7 +190,7 @@ wb.move_sheet("Market commentary", offset=-(len(wb.sheetnames)-2))
 notes = wb.create_sheet("Notes & method")
 notes.column_dimensions["A"].width = 130
 for line in [
-  "Scope: Hong Kong office, retail and industrial deals from 2026, plus hotels, student housing, serviced apartments, en bloc residential and development sites. Compiled 16 Dec 2026; updated daily (last 2 Jan 2027).",
+  "Scope: Hong Kong office, retail and industrial deals from 2026 and 2027, plus hotels, student housing, serviced apartments, en bloc residential and development sites. Compiled 16 Dec 2026; updated daily (last 2 Jan 2027).",
   "Sources: press and agency research (SCMP, Mingtiandi, The Standard, EdgeProp, HKEX/SGX filings, Lands Department, Centaline, JLL, CBRE, Colliers, Cushman & Wakefield, Knight Frank, Savills, HVS), found via web search. Paywalled and research PDFs could not be opened directly, so the figures are as reported in search results.",
   "psf basis: 'reported' = figure quoted by press or agents; 'derived' = price divided by reported area, calculated here. Area bases differ (GFA, saleable, lettable), so compare psf with care.",
   "Status: several deals are agreed but not completed (e.g. NEO, Grand Ming/AWS); the Kwai Chung Cargo Consolidation Complex deal is still under negotiation.",
@@ -187,15 +202,18 @@ for line in [
 wb.save("/home/user/hk-2026-deals/HK_2026_Commercial_Transactions.xlsx")
 
 # ---------------- HTML ----------------
-data_js = json.dumps([{k: d[k] for k in ["sector","date","property","district","interest","vendor","buyer","price","area","area_basis","psf","psf_basis","per_unit","status","notes","source","badge"]} for d in DEALS])
+data_js = json.dumps([{k: d[k] for k in ["sector","date","property","district","interest","vendor","buyer","price","area","area_basis","psf","psf_basis","per_unit","status","notes","source","badge","year"]} for d in DEALS])
 sector_tot = {}
-for d in DEALS:
+for d in [x for x in DEALS if x["year"] == 2026]:
     sector_tot.setdefault(d["sector"], [0, 0]); sector_tot[d["sector"]][0] += 1; sector_tot[d["sector"]][1] += d["price"] or 0
 mx = max(v[1] for v in sector_tot.values())
 bars = "".join(f'<div class="bar"><span class="bl">{html.escape(s)} <small>{sector_tot[s][0]} deals</small></span><span class="bt"><i style="width:{sector_tot[s][1]/mx*100:.1f}%"></i></span><b>HK${sector_tot[s][1]/1000:,.1f}bn</b></div>' for s in ORDER if s in sector_tot)
+d27 = [d for d in DEALS if d["year"] == 2027]
+ytd = (f'<p style="margin:14px 0 0"><b>2027 so far:</b> {len(d27)} deal{"s" if len(d27) != 1 else ""}, HK${sum(d["price"] or 0 for d in d27)/1000:,.2f}bn disclosed. Pick 2027 in the year filter below to see them.</p>'
+       if d27 else '<p style="margin:14px 0 0"><b>2027 so far:</b> no deals recorded yet. New 2027 deals will appear at the top of the table.</p>')
 kpis = "".join(f'<div class="k"><b>{html.escape(v)}</b><span>{html.escape(l)}</span><small>{html.escape(s)}</small></div>' for v,l,s in KPIS)
 comm = "".join(f'<section class="c"><h3>{html.escape(t)}</h3><ul>' + "".join(f"<li>{html.escape(p)}</li>" for p in pts) + "</ul></section>" for t,pts in COMMENTARY)
-top = sorted([d for d in DEALS if d["price"]], key=lambda d: -d["price"])[:10]
+top = sorted([d for d in DEALS if d["price"] and d["year"] == 2026], key=lambda d: -d["price"])[:10]
 tmax = top[0]["price"]
 topbars = "".join(f'<div class="bar"><span class="bl">{badge(d)}{html.escape(d["property"].split(",")[0])} <small>{html.escape(d["sector"])} · {html.escape(d["buyer"].split("(")[0].strip())}</small></span><span class="bt"><i style="width:{d["price"]/tmax*100:.1f}%"></i></span><b>HK${d["price"]/1000:,.2f}bn</b></div>' for d in top)
 
@@ -204,7 +222,7 @@ rec_rows = "".join(f'<tr><td>{esc(r["stage"])}</td><td>{badge(r)}<b>{esc(r["prop
 sale_rows = "".join(f'<tr><td>{esc(r["group"])}</td><td>{badge(r)}<b>{esc(r["item"])}</b><br><small>{esc(r["kind"])}</small></td><td>{esc(r["size"])}</td><td><b>{esc(r["guide"])}</b></td><td>{esc(r["timing"])}</td><td>{esc(r["notes"])}<br><small>{esc(r["source"])}</small></td></tr>' for r in FOR_SALE)
 lease_rows = "".join(f'<tr><td>{esc(r["sector"])}</td><td>{esc(r["date"])}</td><td>{badge(r)}<b>{esc(r["tenant"])}</b></td><td>{esc(r["property"])}<br><small>{esc(r["district"])}</small></td><td>{esc(r["area"])}</td><td>{esc(r["notes"])}<br><small>{esc(r["source"])}</small></td></tr>' for r in LEASING)
 page = open('/home/user/hk-2026-deals/template.html').read()
-page = (page.replace("__DATA__", data_js).replace("__BARS__", bars).replace("__KPIS__", kpis)
+page = (page.replace("__DATA__", data_js).replace("__BARS__", bars + ytd).replace("__YEAROPTS__", "".join(f"<option>{y}</option>" for y in YEARS)).replace("__KPIS__", kpis)
             .replace("__COMM__", comm).replace("__HEADLINE__", html.escape(HEADLINE)).replace("__TOP__", topbars)
             .replace("__N__", str(len(DEALS))).replace("__NNEW__", str(N_NEW)).replace("__REC__", rec_rows).replace("__LEASE__", lease_rows).replace("__SALE__", sale_rows))
 open('/home/user/hk-2026-deals/index.html','w').write(page)
