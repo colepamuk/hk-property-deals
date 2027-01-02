@@ -230,9 +230,16 @@ ytd += (f'<p style="margin:8px 0 0"><b>2025:</b> {len(d25)} deals, HK${sum(d["pr
 ytd += (f'<p style="margin:8px 0 0"><b>2024:</b> {len(d24)} deals, HK${sum(d["price"] or 0 for d in d24)/1000:,.1f}bn disclosed.</p>' if d24 else '')
 kpis = "".join(f'<div class="k"><b>{html.escape(v)}</b><span>{html.escape(l)}</span><small>{html.escape(s)}</small></div>' for v,l,s in KPIS)
 comm = "".join(f'<section class="c"><h3>{html.escape(t)}</h3><ul>' + "".join(f"<li>{html.escape(p)}</li>" for p in pts) + "</ul></section>" for t,pts in COMMENTARY)
-top = sorted([d for d in DEALS if d["price"] and d["year"] == 2026], key=lambda d: -d["price"])[:10]
-tmax = top[0]["price"]
-topbars = "".join(f'<div class="bar"><span class="bl">{badge(d)}{html.escape(d["property"].split(",")[0])} <small>{html.escape(d["sector"])} · {html.escape(d["buyer"].split("(")[0].strip())}</small></span><span class="bt"><i style="width:{d["price"]/tmax*100:.1f}%"></i></span><b>HK${d["price"]/1000:,.2f}bn</b></div>' for d in top)
+def _topbars(y):
+    top = sorted([d for d in DEALS if d["price"] and d["year"] == y], key=lambda d: -d["price"])[:10]
+    if not top:
+        return f'<p style="margin:10px 0">No {y} deals recorded yet. They will appear here as they are signed.</p>'
+    tmax = top[0]["price"]
+    return "".join(f'<div class="bar"><span class="bl">{badge(d)}{html.escape(d["property"].split(",")[0])} <small>{html.escape(d["sector"])} · {html.escape(d["buyer"].split("(")[0].strip())}</small></span><span class="bt"><i style="width:{d["price"]/tmax*100:.1f}%"></i></span><b>HK${d["price"]/1000:,.2f}bn</b></div>' for d in top)
+TOPDEF = 2026 if not any(d["year"] == 2027 and d["price"] for d in DEALS) else 2027
+tabs = "".join(f'<button role="tab" id="tt{y}" aria-controls="tp{y}" aria-selected="{str(y == TOPDEF).lower()}" tabindex="{0 if y == TOPDEF else -1}">{y}</button>' for y in YEARS)
+panels = "".join(f'<div role="tabpanel" id="tp{y}" aria-labelledby="tt{y}"{"" if y == TOPDEF else " hidden"}>{_topbars(y)}</div>' for y in YEARS)
+topbars = f'<div class="toptabs" role="tablist" aria-label="Year">{tabs}</div>{panels}'
 
 def esc(x): return html.escape(str(x))
 rec_rows = "".join(f'<tr><td>{esc(r["stage"])}</td><td>{badge(r)}<b>{esc(r["property"])}</b><br><small>{esc(r["district"])} · {esc(r["type"])}</small></td><td>{esc(r["borrower"])}<br><small>Lender: {esc(r["lender"])}</small></td><td>{esc(r["receivers"])}</td><td><b>{esc(r["price"])}</b></td><td>{esc(r["update"])}<br><small>{esc(r["source"])}</small></td></tr>' for r in RECEIVERSHIP)

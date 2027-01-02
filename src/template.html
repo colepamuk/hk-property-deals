@@ -39,6 +39,10 @@ nav a:hover,nav a:focus-visible{color:var(--hot)}
 .bt{height:12px;background:rgba(127,211,236,.15)}
 .bt i{display:block;height:100%;background:#7fd3ec}
 .bar:first-of-type .bt i{background:var(--hot)}
+.toptabs{display:flex;gap:6px;margin:4px 0 6px;flex-wrap:wrap}
+.toptabs button{font:500 15px "Space Grotesk",Inter,sans-serif;min-height:40px;min-width:64px;padding:0 14px;border:1px solid rgba(127,211,236,.45);background:transparent;color:inherit;cursor:pointer}
+.toptabs button[aria-selected="true"]{background:var(--hot);border-color:var(--hot);color:#fff}
+.toptabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .bar b{font-family:"Space Grotesk";font-weight:500;font-size:15px;white-space:nowrap}
 .light .bar{border-bottom-color:var(--rule)}
 .light .bt{background:light-dark(#c4e2ec,#123f4f)}.light .bt i{background:var(--bar)}
@@ -85,7 +89,7 @@ footer{font-size:14px;color:var(--mute)}
       <div class="kpis">__KPIS__</div>
     </div>
     <div>
-      <h3 style="color:#fff">The ten largest 2026 deals in this tracker</h3>
+      <h3 style="color:#fff">The ten largest deals in this tracker, by year</h3>
       <small>HK$ price; includes agreed and pending deals</small>
       <div style="margin-top:8px">__TOP__</div>
     </div>
@@ -182,6 +186,11 @@ document.querySelectorAll('th button').forEach(b => b.addEventListener('click', 
   b.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending'); draw();
 }));
 q.addEventListener('input', draw); sec.addEventListener('change', draw); document.getElementById('onlynew').addEventListener('change', draw); document.getElementById('yr').addEventListener('change', draw);
+const ttabs = [...document.querySelectorAll('.toptabs [role=tab]')];
+function tsel(b) { ttabs.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+  document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); }
+ttabs.forEach((b, i) => { b.addEventListener('click', () => tsel(b));
+  b.addEventListener('keydown', e => { const k = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (k) { const n = ttabs[(i + k + ttabs.length) % ttabs.length]; tsel(n); n.focus(); } }); });
 function ldraw() {
   const t = document.getElementById('lq').value.trim().toLowerCase(), y = document.getElementById('lyr').value,
         s = document.getElementById('lsec').value, nw = document.getElementById('lnew').checked;

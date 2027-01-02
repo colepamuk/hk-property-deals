@@ -704,8 +704,8 @@ _l(sector="Office", date="2026", tenant="E.Sun Commercial Bank (reported)", prop
    area="about 55,000–75,000 sq ft (reports differ)", notes="SCMP says 55,000 sq ft, HKET 75,000 sq ft; tenant identity not confirmed in the excerpt found.", source="SCMP; HKET via Mingtiandi")
 _l(sector="Office", date="Q4 2025", tenant="Financial firms (several, expansions)", property="Three Garden Road, Central", district="Central",
    area="about 32,000 sq ft (about 2 floors)", notes="In-house expansions.", source="Knight Frank Hong Kong monthly, Dec 2025")
-_l(sector="Office", date="Q4 2025", tenant="Medical centre", property="China Building, Central", district="Central",
-   area="about 20,000 sq ft (2 floors)", notes="", source="Knight Frank Hong Kong monthly, Dec 2025")
+_l(sector="Office", date="Q4 2025", tenant="Virtus Medical", property="China Building, Central", district="Central",
+   area="about 20,000 sq ft (2 floors)", notes="Medical centre. Tenant name supplied by the tracker's owner; Knight Frank describes it only as a medical centre.", source="Knight Frank Hong Kong monthly, Dec 2025")
 _l(sector="Retail", date="Jun 2025", tenant="Marks & Spencer", property="Central Tower flagship, Queen's Road Central", district="Central",
    area="about 20,000 sq ft (derived from rent)", notes="Renewal at HK$6m a month (about HK$300 psf), half the 2016 peak rent of HK$12m.", source="Dimsum Daily, Jun 2025")
 _l(sector="Retail", date="Jan–May 2026", tenant="Fashion retailer (not named)", property="China Travel Building, Queen's Road Central (G/F + basement)", district="Central",
