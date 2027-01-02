@@ -541,10 +541,10 @@ _d(sector="Office", date="2025 (H2)", property="CCB Tower, 3 Connaught Road Cent
    interest="50% interest (by value)", vendor="Not disclosed in sources found", buyer="JD.com",
    price=3500, notes="About HK$3.5bn, cited by CBRE as a notable 2025 deal.",
    status="Agreed", source="CBRE Hong Kong 2026 outlook release")
-_d(sector="Office", date="Jan 2025 (reported)", property="152 Queen's Road Central (whole tower)", district="Central",
+_d(year=2024, sector="Office", date="Q4 2024 (reported Jan 2025)", property="152 Queen's Road Central (whole tower)", district="Central",
    interest="Whole commercial tower", vendor="Lo Wah group (distressed sale)", buyer="Southeast Asian investor (not named)",
-   price=1100, notes="About US$140m, below the agents' HK$1.4bn valuation. Date from the report; not checked against the Land Registry.",
-   status="Agreed", source="Mingtiandi")
+   price=1100, notes="About US$140m (C&W gives HK$1.08bn), below the agents' HK$1.4bn valuation. Counted by C&W as a Q4 2024 deal.",
+   status="Agreed", source="Mingtiandi; Cushman & Wakefield Q4 2024 MarketBeat")
 _d(sector="Office", date="2025", property="Office space in Admiralty (HKUST business school teaching centre)", district="Admiralty",
    interest="About 31,410 sq ft for a teaching centre", vendor="Not disclosed", buyer="Hong Kong University of Science and Technology",
    price=345.4, area=31410, area_basis="Area (reported)", psf=10997, psf_basis="derived",
@@ -564,12 +564,12 @@ _d(sector="Industrial", date="Q4 2025", property="No. 4 Tsing Tim Street, Tsing 
    interest="Whole 4-storey industrial building, for cold storage conversion", vendor="Not disclosed", buyer="Brookfield and Uni-China Group joint venture",
    price=663, area=246000, area_basis="Area (reported)", psf=2695, psf_basis="reported",
    notes="Cold storage operations expected from Q3 2026.", status="Completed", source="Knight Frank Hong Kong industrial summary Q4 2025")
-_d(sector="Hotel", date="2025", property="Hotel Cozi Harbourview", district="Kowloon",
+_d(year=2024, sector="Hotel", date="Q2 2024", property="Hotel Cozi Harbourview", district="Kwun Tong",
    interest="Whole hotel", vendor="Not disclosed in sources found", buyer="Nanyang Commercial Bank",
-   price=1870, notes="The largest hotel deal of 2025 in Colliers' list.", status="Completed", source="Real Estate Asia; Colliers Hong Kong Hospitality Insights")
-_d(sector="Hotel", date="2025", property="Winland 800 Hotel, Tsing Yi", district="Tsing Yi",
-   interest="Whole hotel, for own use", vendor="Not disclosed in sources found", buyer="Airport Authority Hong Kong subsidiary",
-   price=765, status="Completed", notes="", source="Real Estate Asia")
+   price=1870, notes="Cushman & Wakefield records it as a Q2 2024 deal; some 2025 reviews repeat it.", status="Completed", source="Real Estate Asia; Colliers Hong Kong Hospitality Insights")
+_d(year=2024, sector="Hotel", date="Q2 2024", property="Winland 800 Hotel, Tsing Yi", district="Tsing Yi",
+   interest="Whole hotel, for own use", vendor="Lun family", buyer="Airport Authority Hong Kong subsidiary",
+   price=765, status="Completed", notes="About US$98m.", source="Cushman & Wakefield Q2 2024; Mingtiandi")
 _d(sector="Hotel", date="2025", property="Hotel Ease Mong Kok", district="Mong Kok",
    interest="Whole hotel (199 rooms), for student housing conversion", vendor="Stan Group", buyer="Not disclosed in sources found",
    price=435, per_unit="about HK$2.2m per room (derived)", notes="Marketed earlier at HK$530m.", status="Completed",
@@ -599,3 +599,89 @@ _d(year=2026, sector="Office", date="Jan 2026", property="Connaught Harbourfront
    interest="Whole commercial building, sold by receivers", vendor="Receivers", buyer="Not disclosed",
    price=208, area=36517, area_basis="Derived from reported HK$5,696 psf", psf=5696, psf_basis="reported (about)",
    notes="45% below the price receivers targeted in Sep 2025.", status="Completed", source="Mingtiandi")
+
+
+# ---- 2024 deals, more 2025/2026 deals and leasing (added 2 Jan 2027) ----
+_d(year=2024, sector="Office", date="Q1 2024", property="Nexxus Building, 41 Connaught Road Central", district="Central",
+   interest="Whole 22-storey Grade A office building", vendor="Entity linked to the family of Truong My Lan (Van Thinh Phat)", buyer="Entities linked to Steve Chang (Trend Micro founder, Taiwan)",
+   price=6400, notes="About US$819m, against a HK$9bn valuation in Dec 2022. The largest office deal of 2024. CBRE's Q1 figure of HK$7bn may include costs.",
+   status="Completed", source="Mingtiandi; Vietnam Investment Review; Hongkong Land report")
+_d(year=2024, sector="Office", date="Nov 2024", property="Cheung Kei Center (One HarbourGate East Tower), Hung Hom", district="Hung Hom",
+   interest="Whole 15-storey Grade A office building", vendor="Receivers (seized from Cheung Kei Group / Chen Hongtian)", buyer="Hong Kong Metropolitan University",
+   price=2650, notes="Savills, the agent, calls it the largest commercial deal of 2024. Chen paid about HK$4.5bn in 2016.",
+   status="Completed", source="Savills, Jan 2025; Cushman & Wakefield Q4 2024 MarketBeat; Mingtiandi")
+_d(year=2024, sector="Office", date="Q4 2024", property="40-44 Bonham Strand (Bonham Majoris)", district="Sheung Wan",
+   interest="Whole office building, for own use", vendor="Not disclosed", buyer="Chiyu Banking Corporation",
+   price=1320, status="Completed", notes="", source="Cushman & Wakefield Q4 2024 MarketBeat")
+_d(year=2024, sector="Office", date="Sep–Oct 2024", property="The Center, 99 Queen's Road Central, 66/F and 75/F", district="Central",
+   interest="Two whole floors", vendor="David Chan Ping-chi ('Cassette King')", buyer="DBS Bank (Hong Kong)",
+   price=1320, psf=27000, psf_basis="reported (about; Centaline: 66/F HK$27,234, 75/F HK$28,092)",
+   notes="About US$169m. Centaline records registration in Feb 2025. Start of DBS's buying at The Center.",
+   status="Completed", source="Mingtiandi; SCMP; Centaline; ION Analytics")
+_d(year=2024, sector="Office", date="Apr 2024", property="88WL, 88 Wing Lok Street", district="Sheung Wan",
+   interest="Whole office and retail building", vendor="Goldman Sachs and KaiLong", buyer="Local investor",
+   price=700, notes="The sellers paid about HK$1.6bn plus redevelopment costs; seen as a marker of office price falls.",
+   status="Completed", source="Mingtiandi, Apr 2024")
+_d(year=2024, sector="Retail", date="2024", property="Five Housing Society retail podiums (To Kwa Wan and Cheung Sha Wan)", district="Kowloon",
+   interest="Five neighbourhood retail podiums, about 160,000 sq ft", vendor="Hong Kong Housing Society", buyer="CR Longdation (China Resources)",
+   price=1035, area=160000, area_basis="Area (reported, about)", psf=6500, psf_basis="reported (about)",
+   notes="Yield about 5%, occupancy above 95%. Knight Frank names CR Longdation the most active retail buyer of 2024.",
+   status="Completed", source="Real Estate Asia; Mingtiandi")
+_d(year=2024, sector="Retail", date="Q4 2024", property="Inter-Continental Plaza retail portion, Tsim Sha Tsui", district="Tsim Sha Tsui",
+   interest="Retail portion", vendor="Not disclosed", buyer="City University of Hong Kong",
+   price=850, status="Completed", notes="", source="Cushman & Wakefield Q4 2024 MarketBeat")
+_d(year=2024, sector="Industrial", date="2024", property="LiFung Centre, Sha Tin", district="Sha Tin",
+   interest="Whole logistics building, about 487,350 sq ft", vendor="M&G Real Estate", buyer="Not disclosed",
+   price=1800, area=487350, area_basis="Area (reported)", psf=3693, psf_basis="derived",
+   notes="Reported as the largest industrial en bloc deal of 2024.", status="Completed", source="Data centre and logistics press (via search)")
+_d(year=2024, sector="Industrial", date="Q2 2024", property="Chai Wan Industrial Building, 11/F", district="Chai Wan",
+   interest="Whole factory floor, 36,255 sq ft", vendor="Not disclosed", buyer="Not disclosed",
+   price=100, area=36255, area_basis="Area (reported)", psf=2758, psf_basis="reported",
+   status="Completed", notes="", source="Knight Frank industrial summary Q2 2024")
+_d(year=2024, sector="Student housing", date="May 2024 (signed 22 May) / Jun 2024", property="Urbanwood Hung Hom (now MU88)", district="Hung Hom",
+   interest="Whole new 255-key hotel, converted to student housing", vendor="Law family (Yu Tai Hing)", buyer="Hong Kong Metropolitan University",
+   price=1000, psf=15060, psf_basis="reported (market sources)", per_unit="about HK$3.9m per key (reported)",
+   notes="Price not disclosed officially; about HK$1bn per market sources. Opened to students Aug 2024.",
+   status="Completed", source="HKMU news; Mingtiandi; Real Estate Asia")
+_d(year=2024, sector="Student housing", date="Jun and Aug 2024", property="Ease Access Hotel (Cheung Sha Wan) + Incredible Residences (Hung Hom)", district="Kowloon",
+   interest="A hotel and a residential/commercial building, for student housing", vendor="Not disclosed", buyer="Crystal Investment",
+   price=343, notes="Combined price for both buildings.", status="Completed", source="HKBU journalism report, Feb 2025; Mingtiandi")
+_d(year=2024, sector="Development site", date="Oct 2024 (awarded 29 Oct)", property="Sha Tin Town Lot 625, Sha Tin Wai Road / Siu Lek Yuen", district="Sha Tin",
+   interest="Government land sale, residential", vendor="HKSAR Government (Lands Department)", buyer="Chinachem Group",
+   price=1021, notes="About US$131m; consultants called the price conservative.", status="Completed", source="Lands Department 2024-25 land sale records; SCMP")
+_d(year=2024, sector="Development site", date="Jul 2024 (awarded 17 Jul)", property="Sha Tin Town Lot 623, Yuen Shun Circuit", district="Sha Tin",
+   interest="Government land sale, residential (site about 2,425 m²)", vendor="HKSAR Government (Lands Department)", buyer="Fair Opal Ltd (Sun Hung Kai Properties)",
+   price=619, status="Completed", notes="", source="info.gov.hk, 17 Jul 2024")
+_d(sector="Office", date="Jul 2025", property="The Center, 99 Queen's Road Central, 26/F", district="Central",
+   interest="Whole floor, for own use", vendor="Distressed owner (not named)", buyer="The Law Society of Hong Kong",
+   price=345, area=24980, area_basis="Derived from reported psf", psf=13811, psf_basis="reported (Centaline; SCMP says about 14,000)",
+   notes="About 49.5% below what the seller paid in 2021.", status="Completed", source="SCMP, 25 Jul 2025; Centaline")
+_d(year=2026, sector="Hotel", date="Jan 2026", property="M1 North Point Hotel", district="North Point",
+   interest="Whole hotel, GFA about 30,244 sq ft", vendor="Not disclosed", buyer="Not disclosed",
+   price=183, area=30244, area_basis="GFA (about)", psf=6051, psf_basis="derived",
+   status="Completed", notes="", source="The Standard, Jan 2026")
+_d(year=2026, sector="Development site", date="2026", property="King's Road / Mount Parker Road site, Quarry Bay", district="Quarry Bay",
+   interest="Government land sale", vendor="HKSAR Government (Lands Department)", buyer="Wheelock Properties",
+   price=2460, notes="Listed among 2026 land sales; land revenue for 2026 estimated at HK$33.61bn, nearly double 2025.",
+   status="Completed", source="The Standard (2026 land sales review)")
+
+def _l(**k):
+    k.setdefault("added", A); k.setdefault("notes", ""); LEASING.append(dict(**k))
+_l(sector="Office", date="Aug 2025", tenant="FWD Hong Kong", property="Taikoo Place (Devon House, renamed FWD Tower)", district="Quarry Bay",
+   area="about 330,000 sq ft (12 floors)", notes="10-year lease; the largest office lease of 2025 and FWD's new headquarters from 1 Jan 2026.",
+   source="Swire Properties press release, 27 Aug 2025; SCMP")
+_l(sector="Office", date="Feb 2026 (announced 3 Feb)", tenant="UBS", property="International Gateway Centre (IGC), West Kowloon", district="West Kowloon",
+   area="about 465,000 sq ft (one tower)", notes="Will consolidate all UBS Hong Kong offices into one hub.", source="HKBU journalism report; press reports")
+_l(sector="Office", date="2026", tenant="Banco Santander", property="International Gateway Centre (IGC), West Kowloon", district="West Kowloon",
+   area="about 27,000 sq ft", notes="Relocating from Two IFC, Central.", source="HKBU journalism report")
+_l(sector="Office", date="Aug 2026", tenant="Prudential Hong Kong", property="One Taikoo Place and One Island East", district="Quarry Bay",
+   area="about 83,000 sq ft in total", notes="Headquarters expansion.", source="SCMP")
+_l(sector="Retail", date="Q4 2025 (signed) / Oct 2026 (opened)", tenant="HSBC", property="Capitol Centre, Causeway Bay", district="Causeway Bay",
+   area="about 40,000–50,000 sq ft", notes="Flagship branch and Premier centre; market sources put rent near HK$4m a month (not confirmed).",
+   source="Knight Frank Q4 2025 and Dec 2025 reports")
+_l(sector="Office", date="Q1 2024", tenant="Hong Kong Monetary Authority", property="International Commerce Centre (ICC)", district="West Kowloon",
+   area="about 110,000 sq ft", notes="Relocation from Pacific Place (Two Pacific Place).", source="Knight Frank Hong Kong monthly, Mar 2024")
+_l(sector="Office", date="Q1 2024", tenant="OCBC", property="AIRSIDE, Kai Tak", district="Kai Tak",
+   area="about 73,000 sq ft", notes="Relocation from 161 Queen's Road Central.", source="Knight Frank Hong Kong monthly, 2024")
+_l(sector="Office", date="Early 2024", tenant="Registration and Electoral Office", property="Standard Chartered Tower, Kwun Tong", district="Kwun Tong",
+   area="about 63,000 sq ft (full floor)", notes="", source="Knight Frank Hong Kong monthly, Feb 2024")
