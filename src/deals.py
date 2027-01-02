@@ -18,7 +18,7 @@ DEALS = [
        price=2619, area=151934, area_basis="GFA", psf=17238, psf_basis="reported",
        notes="Biggest corporate office purchase of 2026. DBS held mortgages over the floors (HK$2.78bn loan, 2024). About 48% below the vendor's cost; The Center traded at about HK$33,000 psf in 2018. DBS now owns 14 floors.",
        status="Agreed / registered", source="SCMP; Mingtiandi; The Standard; IndexBox"),
-  dict(sector="Office", date="Dec 2025 (agreed) / 2026 (completion)", property="Festival Walk Tower, 80 Tat Chee Avenue", district="Kowloon Tong",
+  dict(sector="Office", date="Dec 2025 (agreed) / 2026 (completion)", year=2025, property="Festival Walk Tower, 80 Tat Chee Avenue", district="Kowloon Tong",
        interest="Whole office tower (4 storeys above the mall)",
        vendor="Mapletree Pan Asia Commercial Trust (MPACT)",
        buyer="CityU Ltd, a City University of Hong Kong subsidiary (reported)",
@@ -139,7 +139,7 @@ DEALS = [
        price=120, area=None, area_basis="", psf=None, psf_basis="",
        notes="Part of McDonald's disposal programme. SCMP describes 'old money' returning to retail.",
        status="Completed", source="SCMP; Investing.com"),
-  dict(sector="Retail", date="Dec 2025 signed / Jan 2026 reported", property="McDonald's Building, 46-54 Yee Wo Street (1/F-2/F + 3 podium units)", district="Causeway Bay",
+  dict(sector="Retail", date="Dec 2025 signed / Jan 2026 reported", year=2025, property="McDonald's Building, 46-54 Yee Wo Street (1/F-2/F + 3 podium units)", district="Causeway Bay",
        interest="Shop floors", vendor="McDonald's", buyer="Evergreen Capital Partners",
        price=118.7, area=10270, area_basis="Area (reported)", psf=11558, psf_basis="reported",
        notes="Leased back at about HK$597k a month, a yield of about 6%. Evergreen's third McDonald's purchase (about HK$300m in total).",
@@ -220,7 +220,7 @@ EXTRA = [
        price=500, area=None, area_basis="", psf=None, psf_basis="",
        per_unit="HK$3.09m per key", notes="Possible future conversion to student accommodation.",
        status="Reported", source="HVS weekly bulletin, 27 Mar 2026"),
-  dict(sector="Hotel", date="Dec 2025 (agreed) / Jan 2026 (completed)", property="Austin Avenue Hotel, Tsim Sha Tsui", district="Tsim Sha Tsui",
+  dict(sector="Hotel", date="Dec 2025 (agreed) / Jan 2026 (completed)", year=2025, property="Austin Avenue Hotel, Tsim Sha Tsui", district="Tsim Sha Tsui",
        interest="Whole hotel (29 rooms)", vendor="Not disclosed", buyer="China Merchants Commercial REIT",
        price=205.95, area=None, area_basis="", psf=None, psf_basis="",
        per_unit="about HK$7.1m per room (derived)", notes="3.3% below the HK$213m Knight Frank valuation. To become an 85-bed student hostel next to PolyU.",
@@ -238,11 +238,6 @@ EXTRA = [
        price=240, area=8916, area_basis="Building area (reported)", psf=None, psf_basis="derived",
        per_unit="about HK$21.8m per unit (derived)", notes="Price reported as about HK$240m; the agent (Colliers) said it was below the HK$250m figure in some media. AEW bought the property in 2015.",
        status="Completed", source="Moveandstay; press reports"),
-  dict(sector="Serviced apartments", date="Jun 2026", property="52 Hollywood Road, Sheung Wan", district="Sheung Wan",
-       interest="Whole 14-storey serviced apartment block", vendor="Not disclosed", buyer="Harn Len Corp unit (Malaysia)",
-       price=203.8, area=None, area_basis="", psf=None, psf_basis="",
-       per_unit="", notes="Signed 17 Jun 2026; HK$20.38m deposit held in escrow. Another Southeast Asian buyer.",
-       status="Agreed", source="EdgeProp Malaysia"),
   # ---------------- EN BLOC RESIDENTIAL ----------------
   dict(sector="Residential en bloc", date="Aug–Sep 2026", property="Yan Woo Building, Java Road / Tong Shui Road", district="North Point",
        interest="Whole 26-storey block (42 flats + 9 shops)", vendor="Chase Harvest Development (local family)", buyer="Centurion Corp (Singapore), 50:50 JV with Centurion Properties",
@@ -525,3 +520,82 @@ _tag(FOR_SALE, "item", "Hyatt Regency", added="2026-12-24")
 _tag(DEALS, "property", "Sheraton Hong Kong Tung Chung", changed="2026-12-27")
 _tag(RECEIVERSHIP, "property", "Sheraton HK Tung Chung", changed="2026-12-27")
 _tag(FOR_SALE, "item", "Sha Tin Town Lot 624", changed="2026-12-27")
+
+
+# ---- 2025 deals (added 2 Jan 2027) ----
+A = "2027-01-02"
+def _d(**k):
+    k.setdefault("area", None); k.setdefault("area_basis", ""); k.setdefault("psf", None); k.setdefault("psf_basis", "")
+    k.setdefault("per_unit", ""); k.setdefault("year", 2025); k.setdefault("added", A)
+    DEALS.append(dict(**k))
+_d(sector="Office", date="Oct 2025", property="One Causeway Bay (top 13 floors)", district="Causeway Bay",
+   interest="13 upper office floors, for Hong Kong headquarters", vendor="Mandarin Oriental International", buyer="Alibaba Group and Ant Group",
+   price=7200, notes="About US$925m. Largest Hong Kong office deal since 2021 and the biggest of 2025 by most counts.",
+   status="Agreed", source="Caixin Global, 18 Oct 2025; Bloomberg, 17 Oct 2025")
+_d(sector="Office", date="Apr 2025", property="One Exchange Square, 42/F–50/F + retail areas", district="Central",
+   interest="Nine office floors plus retail space, for own use", vendor="Hongkong Land", buyer="Hong Kong Exchanges and Clearing (HKEX)",
+   price=6300, area=147000, area_basis="Derived from reported HK$42,850 psf", psf=42850, psf_basis="reported (about)",
+   notes="Announced 24 Apr 2025. Debtwire calls it the single largest property deal of 2025.",
+   status="Completed", source="Hongkong Land presentation, 24 Apr 2025; Debtwire / ION Analytics")
+_d(sector="Office", date="2025 (H2)", property="CCB Tower, 3 Connaught Road Central (50% stake)", district="Central",
+   interest="50% interest (by value)", vendor="Not disclosed in sources found", buyer="JD.com",
+   price=3500, notes="About HK$3.5bn, cited by CBRE as a notable 2025 deal.",
+   status="Agreed", source="CBRE Hong Kong 2026 outlook release")
+_d(sector="Office", date="Jan 2025 (reported)", property="152 Queen's Road Central (whole tower)", district="Central",
+   interest="Whole commercial tower", vendor="Lo Wah group (distressed sale)", buyer="Southeast Asian investor (not named)",
+   price=1100, notes="About US$140m, below the agents' HK$1.4bn valuation. Date from the report; not checked against the Land Registry.",
+   status="Agreed", source="Mingtiandi")
+_d(sector="Office", date="2025", property="Office space in Admiralty (HKUST business school teaching centre)", district="Admiralty",
+   interest="About 31,410 sq ft for a teaching centre", vendor="Not disclosed", buyer="Hong Kong University of Science and Technology",
+   price=345.4, area=31410, area_basis="Area (reported)", psf=10997, psf_basis="derived",
+   notes="One of several university purchases of offices in 2025–26.", status="Completed", source="SCMP (university property purchases)")
+_d(sector="Office", date="Dec 2025", property="Metropole Square, Sha Tin, 11/F (16 units) + 4 car parks", district="Sha Tin",
+   interest="16 office units and 4 parking spaces", vendor="Alco Holdings", buyer="Hang Seng University of Hong Kong",
+   price=90, notes="About US$11.6m; set to close in Dec 2025.", status="Completed", source="SCMP; Caproasia, 13 Dec 2025")
+_d(sector="Retail", date="Aug 2025", property="Trinity Towers podium retail, Sham Shui Po", district="Sham Shui Po",
+   interest="Podium retail, about 53,200 sq ft", vendor="CK Asset", buyer="City University of Hong Kong",
+   price=423.6, area=53200, area_basis="Area (reported)", psf=7962, psf_basis="derived",
+   notes="Bought by a university, part of the education buying trend.", status="Completed", source="SCMP (CK Asset mall sales)")
+_d(sector="Retail", date="Aug 2025", property="Nathan Road retail building (ex-Pamfleet / Schroders)", district="Kowloon",
+   interest="Retail floors sold by receivers", vendor="Receivers (owner Pamfleet and partner Schroders)", buyer="Not disclosed",
+   price=272, notes="Receivership sale, more than 66% below what the owners paid to buy and renovate it.",
+   status="Completed", source="Mingtiandi")
+_d(sector="Industrial", date="Q4 2025", property="No. 4 Tsing Tim Street, Tsing Yi", district="Tsing Yi",
+   interest="Whole 4-storey industrial building, for cold storage conversion", vendor="Not disclosed", buyer="Brookfield and Uni-China Group joint venture",
+   price=663, area=246000, area_basis="Area (reported)", psf=2695, psf_basis="reported",
+   notes="Cold storage operations expected from Q3 2026.", status="Completed", source="Knight Frank Hong Kong industrial summary Q4 2025")
+_d(sector="Hotel", date="2025", property="Hotel Cozi Harbourview", district="Kowloon",
+   interest="Whole hotel", vendor="Not disclosed in sources found", buyer="Nanyang Commercial Bank",
+   price=1870, notes="The largest hotel deal of 2025 in Colliers' list.", status="Completed", source="Real Estate Asia; Colliers Hong Kong Hospitality Insights")
+_d(sector="Hotel", date="2025", property="Winland 800 Hotel, Tsing Yi", district="Tsing Yi",
+   interest="Whole hotel, for own use", vendor="Not disclosed in sources found", buyer="Airport Authority Hong Kong subsidiary",
+   price=765, status="Completed", notes="", source="Real Estate Asia")
+_d(sector="Hotel", date="2025", property="Hotel Ease Mong Kok", district="Mong Kok",
+   interest="Whole hotel (199 rooms), for student housing conversion", vendor="Stan Group", buyer="Not disclosed in sources found",
+   price=435, per_unit="about HK$2.2m per room (derived)", notes="Marketed earlier at HK$530m.", status="Completed",
+   source="Colliers Hong Kong Hospitality Insights 2025-26; Mingtiandi")
+_d(sector="Hotel", date="2025", property="The Nate, Tsim Sha Tsui", district="Tsim Sha Tsui",
+   interest="Whole hotel, for student housing conversion", vendor="Not disclosed", buyer="Not disclosed",
+   price=272, status="Completed", notes="", source="Savills Asia Pacific Investment Quarterly Q3 2025")
+_d(sector="Hotel", date="2025", property="MK Stay, Mong Kok", district="Mong Kok",
+   interest="Whole hotel", vendor="Not disclosed", buyer="Not disclosed",
+   price=188, status="Completed", notes="", source="Real Estate Asia")
+_d(sector="Hotel", date="2025", property="The Henry", district="Kowloon",
+   interest="Whole hotel, for student housing conversion", vendor="Not disclosed", buyer="Not disclosed",
+   price=185, status="Completed", notes="", source="Colliers Hong Kong Hospitality Insights 2025-26")
+_d(sector="Development site", date="Nov 2025 (awarded 18 Nov)", property="Tsuen Wan Town Lot 441, Wing Shun Street / Texaco Road", district="Tsuen Wan",
+   interest="Government land sale, residential", vendor="HKSAR Government (Lands Department)", buyer="Fast Mighty Ltd (Chinachem Group)",
+   price=2475, psf=5692, psf_basis="reported (accommodation value)", notes="Only residential site offered in Jul–Sep 2025.",
+   status="Completed", source="news.gov.hk, 18 Nov 2025; Mingtiandi")
+_d(sector="Development site", date="Aug 2025 (awarded 13 Aug)", property="Tuen Mun Town Lot 569, Hoi Chu Road", district="Tuen Mun",
+   interest="Government land sale, residential", vendor="HKSAR Government (Lands Department)", buyer="Sky Honest Ltd (Sino Land)",
+   price=1089, notes="Beat CK Asset, Kerry Properties and COLI; first residential site sold in FY2025-26.",
+   status="Completed", source="news.gov.hk, 13 Aug 2025; SCMP")
+_d(sector="Development site", date="Feb 2025 (awarded 19 Feb)", property="Tung Chung Town Lot 55", district="Tung Chung",
+   interest="Government land sale, residential (50-year grant)", vendor="HKSAR Government (Lands Department)", buyer="Sun Hung Kai Properties subsidiary",
+   price=602, status="Completed", notes="", source="news.gov.hk, 19 Feb 2025")
+# A 2026 receivership sale found while researching 2025
+_d(year=2026, sector="Office", date="Jan 2026", property="Connaught Harbourfront House, 35-36 Connaught Road West", district="Sheung Wan",
+   interest="Whole commercial building, sold by receivers", vendor="Receivers", buyer="Not disclosed",
+   price=208, area=36517, area_basis="Derived from reported HK$5,696 psf", psf=5696, psf_basis="reported (about)",
+   notes="45% below the price receivers targeted in Sep 2025.", status="Completed", source="Mingtiandi")

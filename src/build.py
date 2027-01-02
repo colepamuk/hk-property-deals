@@ -79,6 +79,12 @@ COMMENTARY = [
     "Government: the only residential site on offer (Shek Mun STTL 626, about 960 flats) (per Colliers, the 7th site sold this financial year, taking land premiums to more than HK$10.2bn so far against a lowered target of about HK$18bn) went to CK Asset for just over HK$3.2bn (about HK$6,000 psf AV, 7 bids), in line with estimates: the developer read on 2027 is steady rather than hot. The first dedicated student-hostel site (Siu Lek Yuen, STTL 624, about 600 beds) is now in tender, closing 22 Jan 2027. No commercial land is offered in 2026-27, which supports existing office and retail values over time.",
     "Private and receivership: the largest items are the Evergrande tower (under new receivers), East Town Building (about HK$1.45bn), the Kwai Chung logistics complex (about HK$1.4bn), Wilson House in Central (JLL tender) and the Peak Road sites (about HK$1.6bn). Expect more lender-driven listings in early 2027.",
   ]),
+  ("Looking back: 2025 in brief", [
+    "CBRE put 2025 commercial investment (deals over HK$77m, excluding land sales) at HK$44.5bn, up 3%, with Q4 at HK$20.3bn, the strongest quarter in three years. Savills counts HK$47.1bn of non-residential deals over HK$50m and JLL HK$31.6bn; the houses use different rules. (CBRE; Savills; JLL)",
+    "Offices made up about 62–68% of volume. Two trophy purchases by occupiers led the year: Alibaba and Ant Group's HK$7.2bn for 13 floors of One Causeway Bay, and HKEX's HK$6.3bn for nine floors of One Exchange Square. JD.com took 50% of CCB Tower for about HK$3.5bn. (JLL; Savills; Caixin; Hongkong Land; CBRE)",
+    "Mainland buyers spent about HK$17.3bn, 43% of the total (Cushman & Wakefield, via Caixin). Universities began buying offices and hotels: CityU at Festival Walk and Trinity Towers, HKUST in Admiralty, Hang Seng University in Sha Tin. (Caixin; SCMP)",
+    "Colliers counted 11 notable hotel deals worth HK$3.95bn, led by Hotel Cozi Harbourview (HK$1.87bn). Several, including Hotel Ease Mong Kok, The Henry and The Nate, were bought for student housing conversion. Receivership sales began to clear at 40–70% discounts. (Colliers; Savills; Mingtiandi)",
+  ]),
   ("Outlook for 2027", [
     "Expect the divide to persist. Prime Central office (rents +10–15% in JLL's forecast) and student housing should see the most competition and tightening yields. Decentralised offices, retail and older industrial stock should keep clearing at discounts as banks force sales.",
     "Cushman & Wakefield (9 Dec) forecasts 2027 office rents up 5–7% overall and 8–10% in Greater Central, investment volume of about HK$50bn, soft F&B rents, and 60,000–65,000 home sales with prices up to 5% higher if rates hold. JLL also expects prime assets to lead and mass residential prices to stay broadly flat.",
@@ -190,7 +196,7 @@ wb.move_sheet("Market commentary", offset=-(len(wb.sheetnames)-2))
 notes = wb.create_sheet("Notes & method")
 notes.column_dimensions["A"].width = 130
 for line in [
-  "Scope: Hong Kong office, retail and industrial deals from 2026 and 2027, plus hotels, student housing, serviced apartments, en bloc residential and development sites. Compiled 16 Dec 2026; updated daily (last 2 Jan 2027).",
+  "Scope: Hong Kong office, retail and industrial deals from 2025, 2026 and 2027, plus hotels, student housing, serviced apartments, en bloc residential and development sites. Compiled 16 Dec 2026; updated daily (last 2 Jan 2027).",
   "Sources: press and agency research (SCMP, Mingtiandi, The Standard, EdgeProp, HKEX/SGX filings, Lands Department, Centaline, JLL, CBRE, Colliers, Cushman & Wakefield, Knight Frank, Savills, HVS), found via web search. Paywalled and research PDFs could not be opened directly, so the figures are as reported in search results.",
   "psf basis: 'reported' = figure quoted by press or agents; 'derived' = price divided by reported area, calculated here. Area bases differ (GFA, saleable, lettable), so compare psf with care.",
   "Status: several deals are agreed but not completed (e.g. NEO, Grand Ming/AWS); the Kwai Chung Cargo Consolidation Complex deal is still under negotiation.",
@@ -208,9 +214,11 @@ for d in [x for x in DEALS if x["year"] == 2026]:
     sector_tot.setdefault(d["sector"], [0, 0]); sector_tot[d["sector"]][0] += 1; sector_tot[d["sector"]][1] += d["price"] or 0
 mx = max(v[1] for v in sector_tot.values())
 bars = "".join(f'<div class="bar"><span class="bl">{html.escape(s)} <small>{sector_tot[s][0]} deals</small></span><span class="bt"><i style="width:{sector_tot[s][1]/mx*100:.1f}%"></i></span><b>HK${sector_tot[s][1]/1000:,.1f}bn</b></div>' for s in ORDER if s in sector_tot)
+d25 = [d for d in DEALS if d["year"] == 2025]
 d27 = [d for d in DEALS if d["year"] == 2027]
 ytd = (f'<p style="margin:14px 0 0"><b>2027 so far:</b> {len(d27)} deal{"s" if len(d27) != 1 else ""}, HK${sum(d["price"] or 0 for d in d27)/1000:,.2f}bn disclosed. Pick 2027 in the year filter below to see them.</p>'
        if d27 else '<p style="margin:14px 0 0"><b>2027 so far:</b> no deals recorded yet. New 2027 deals will appear at the top of the table.</p>')
+ytd += (f'<p style="margin:8px 0 0"><b>2025:</b> {len(d25)} deals, HK${sum(d["price"] or 0 for d in d25)/1000:,.1f}bn disclosed. Pick 2025 in the year filter below to see them.</p>' if d25 else '')
 kpis = "".join(f'<div class="k"><b>{html.escape(v)}</b><span>{html.escape(l)}</span><small>{html.escape(s)}</small></div>' for v,l,s in KPIS)
 comm = "".join(f'<section class="c"><h3>{html.escape(t)}</h3><ul>' + "".join(f"<li>{html.escape(p)}</li>" for p in pts) + "</ul></section>" for t,pts in COMMENTARY)
 top = sorted([d for d in DEALS if d["price"] and d["year"] == 2026], key=lambda d: -d["price"])[:10]
