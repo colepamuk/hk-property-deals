@@ -490,8 +490,8 @@ DEALS.append(dict(sector="Serviced apartments", date="Dec 2026 (signed 16 Dec)",
        notes="About 3.1% below the HK$210.4m valuation (1 Sep 2026); The Star words the gap differently. Occupancy about 86%, average rent HK$36,200/month. 20% deposit paid; completion due 28 Jan 2027. Another Southeast Asian buyer.",
        status="Agreed", source="The Star (16–17 Dec 2026); The Edge; EdgeProp"))
 LEASING.append(dict(sector="Office", date="Dec 2026", tenant="Hong Kong Monetary Authority", property="International Gateway Centre (IGC) Tower 3, West Kowloon (SHKP)", district="West Kowloon",
-       area="18 floors (10-year lease)",
-       notes="Consolidates four HKMA offices (Wan Chai, Kwun Tong, West Kowloon, Kwai Chung) from H2 2027. Adds to the shift of financial occupiers to West Kowloon.", source="SCMP; The Standard"))
+       area="about 530,000 sq ft (49,200 m²; whole tower, 18 floors)", changed="2027-01-02",
+       notes="10-year lease from 1 May 2027; HKMA confirmed the area and start date. Consolidates four HKMA offices (Wan Chai, Kwun Tong, West Kowloon, Kwai Chung), moving in from H2 2027 to 2028; headquarters stays at Two IFC. HKMA says rent is below its current average; analysts' estimate of about HK$40 psf is disputed. One of the largest office leases in Hong Kong in years.", source="SCMP; The Standard; HK01; Caproasia, 15 Dec 2026"))
 FOR_SALE.insert(11, dict(group="Private vendors", item="Hyatt Regency Hong Kong, Tsim Sha Tsui (381 keys)", kind="Hotel",
        size="381 keys", guide="About HK$3bn (vs about HK$3.39bn in the 2015 deal)",
        timing="IOI Properties in advanced talks with New World / ADIA (reported 8–11 Dec 2026); earlier UOL talks stalled in Oct",
@@ -674,8 +674,8 @@ _l(sector="Office", date="Feb 2026 (announced 3 Feb)", tenant="UBS", property="I
    area="about 465,000 sq ft (one tower)", notes="Will consolidate all UBS Hong Kong offices into one hub.", source="HKBU journalism report; press reports")
 _l(sector="Office", date="2026", tenant="Banco Santander", property="International Gateway Centre (IGC), West Kowloon", district="West Kowloon",
    area="about 27,000 sq ft", notes="Relocating from Two IFC, Central.", source="HKBU journalism report")
-_l(sector="Office", date="Aug 2026", tenant="Prudential Hong Kong", property="One Taikoo Place and One Island East", district="Quarry Bay",
-   area="about 83,000 sq ft in total", notes="Headquarters expansion.", source="SCMP")
+_l(sector="Office", date="Q2–Q3 2026", tenant="Prudential Hong Kong", property="One Taikoo Place and One Island East", district="Quarry Bay",
+   area="about 83,000 sq ft in total", notes="Headquarters expansion; includes 54,873 sq ft at One Taikoo Place (Knight Frank Q2 2026).", source="SCMP; Knight Frank Q2 2026")
 _l(sector="Retail", date="Q4 2025 (signed) / Oct 2026 (opened)", tenant="HSBC", property="Capitol Centre, Causeway Bay", district="Causeway Bay",
    area="about 40,000–50,000 sq ft", notes="Flagship branch and Premier centre; market sources put rent near HK$4m a month (not confirmed).",
    source="Knight Frank Q4 2025 and Dec 2025 reports")
@@ -688,3 +688,47 @@ _l(sector="Office", date="Early 2024", tenant="Registration and Electoral Office
 FOR_SALE.insert(1, dict(group="Government", item="Chai Wan Inland Lot 186, electric vehicle fast-charging station site", kind="Government tender (EV charging)",
     size="Not stated in sources found", guide="Not published", timing="Tender closes 12:00 noon, 12 Mar 2027",
     notes="Small specialist site; part of the government's EV charging rollout.", source="Lands Department website", added="2027-01-02"))
+
+# ---- more leasing deals (added 2 Jan 2027) ----
+_l(sector="Office", date="2026 (signed about Oct; reported from Q1)", tenant="JPMorgan", property="Artist Square Towers, West Kowloon (SHKP; completes 2027)", district="West Kowloon",
+   area="about 250,000 sq ft (6 floors)", notes="10-year anchor pre-lease; rent not disclosed.", source="Mingtiandi; Knight Frank Q1 2026; Savills")
+_l(sector="Office", date="Q2 2026", tenant="Manulife", property="Manulife Financial Centre, Kwun Tong", district="Kwun Tong",
+   area="213,593 sq ft", notes="Renewal; the largest Kowloon East deal of the quarter.", source="Knight Frank Q2 2026")
+_l(sector="Office", date="2026", tenant="AXA", property="International Gateway Centre (IGC), West Kowloon", district="West Kowloon",
+   area="about 97,500–100,000 sq ft (2.5 floors)", notes="10-year lease for a distribution and wealth management hub. Reports differ on timing (Knight Frank Q1 2026; HK01 late 2026).", source="Knight Frank Q1 2026; HK01; Mingtiandi")
+_l(sector="Office", date="Q2 2026", tenant="Hong Kong Monetary Authority", property="Kowloon Commerce Centre, Kwai Chung", district="Kwai Chung",
+   area="53,503 sq ft", notes="", source="Knight Frank Q2 2026")
+_l(sector="Office", date="2025–26", tenant="Ping An", property="International Gateway Centre (IGC), West Kowloon", district="West Kowloon",
+   area="3 floors (area not stated)", notes="Part of the move of financial firms to West Kowloon.", source="Yahoo Finance / SCMP")
+_l(sector="Office", date="2026", tenant="E.Sun Commercial Bank (reported)", property="International Gateway Centre (IGC), West Kowloon", district="West Kowloon",
+   area="about 55,000–75,000 sq ft (reports differ)", notes="SCMP says 55,000 sq ft, HKET 75,000 sq ft; tenant identity not confirmed in the excerpt found.", source="SCMP; HKET via Mingtiandi")
+_l(sector="Office", date="Q4 2025", tenant="Financial firms (several, expansions)", property="Three Garden Road, Central", district="Central",
+   area="about 32,000 sq ft (about 2 floors)", notes="In-house expansions.", source="Knight Frank Hong Kong monthly, Dec 2025")
+_l(sector="Office", date="Q4 2025", tenant="Medical centre", property="China Building, Central", district="Central",
+   area="about 20,000 sq ft (2 floors)", notes="", source="Knight Frank Hong Kong monthly, Dec 2025")
+_l(sector="Retail", date="Jun 2025", tenant="Marks & Spencer", property="Central Tower flagship, Queen's Road Central", district="Central",
+   area="about 20,000 sq ft (derived from rent)", notes="Renewal at HK$6m a month (about HK$300 psf), half the 2016 peak rent of HK$12m.", source="Dimsum Daily, Jun 2025")
+_l(sector="Retail", date="Jan–May 2026", tenant="Fashion retailer (not named)", property="China Travel Building, Queen's Road Central (G/F + basement)", district="Central",
+   area="about 3,202 sq ft", notes="About HK$400,000 a month (about HK$125 psf). Central shop lease deals rose 76% in Jan–May 2026.", source="Dimsum Daily, Jun 2026")
+_l(sector="Industrial", date="Q2 2025", tenant="Not disclosed (logistics)", property="G2000 Warehouse Building, Fanling", district="Fanling",
+   area="about 123,600 sq ft", notes="", source="Knight Frank industrial summary Q2 2025")
+_l(sector="Industrial", date="Q3 2026", tenant="Kin Keung Transportation", property="ATL Logistics Centre, Kwai Chung", district="Kwai Chung",
+   area="66,800 sq ft", notes="", source="CBRE (via Knight Frank / press)")
+_l(sector="Industrial", date="Q3 2026", tenant="Trimco Group", property="ATL Logistics Centre Block B, Kwai Chung", district="Kwai Chung",
+   area="about 49,900 sq ft (gross)", notes="New lease.", source="Knight Frank industrial summary Q3 2026")
+_l(sector="Industrial", date="Q1 2026", tenant="HKTVEXPRESS (HKTVmall)", property="Goodman Interlink, Tsing Yi", district="Tsing Yi",
+   area="about 27,600 sq ft", notes="E-commerce; new lease.", source="Knight Frank industrial summary Q1 2026")
+_l(sector="Industrial", date="Q1 2026", tenant="Crozier Hong Kong", property="ATL Logistics Centre, Kwai Chung", district="Kwai Chung",
+   area="about 20,000 sq ft", notes="Fine art logistics.", source="Knight Frank industrial summary Q1 2026")
+_l(sector="Industrial", date="Q1 2026", tenant="JD.com", property="ATL Logistics Centre Block B, Kwai Chung", district="Kwai Chung",
+   area="about 17,000 sq ft", notes="JD's first space at ATL.", source="Knight Frank industrial summary Q1 2026")
+_l(sector="Industrial", date="H1 2024", tenant="YA Logistics", property="Not stated", district="",
+   area="147,500 sq ft", notes="CBRE's largest leasing deal of H1 2024.", source="CBRE H1 2024 review")
+
+# every lease carries a year (from its date) and a numeric sq ft for sorting
+import re as _re
+for _r in LEASING:
+    if "year" not in _r:
+        _m = _re.search(r"20(2[4-9])", _r["date"]); _r["year"] = int("20" + _m.group(1)) if _m else 2026
+    _a = _re.search(r"([\d,]{3,})", _r["area"].replace("–", " "))
+    _r["sqft"] = int(_a.group(1).replace(",", "")) if _a and "sq ft" in _r["area"] else 0

@@ -72,6 +72,7 @@ COMMENTARY = [
   ]),
   ("Leasing: hedge funds and quant firms are driving the Central recovery", [
     "The biggest leases are trading firms: Jane Street at Central Yards (about 223,000 sq ft plus another floor), Qube at Two IFC (about 140,000 sq ft of former UBS space, signed Dec 2025), Point72 at The Henderson (about 100,000 sq ft), Susquehanna at Cheung Kong Center II (about 52,000 sq ft) and IMC at Two IFC. Savills counts 28 hedge-fund deals covering 149,000 sq ft in 2026.",
+    "The biggest leases by area are moves to West Kowloon: HKMA is taking all of IGC Tower 3 (about 530,000 sq ft, 10 years from May 2027), UBS one IGC tower (about 465,000 sq ft), and JPMorgan 250,000 sq ft at Artist Square Towers, with AXA, Ping An and Santander also at IGC. On the Island, FWD's 330,000 sq ft at Taikoo Place was 2025's largest lease. (SCMP; Swire; Mingtiandi; Knight Frank)",
     "Education is the second engine: CUHK took about 110,000 sq ft in Sha Tin, and universities and student-housing operators are buying or leasing buildings across Kowloon.",
     "Savills sees no new Central office completions in 2028–2031, which supports JLL's forecast of 10–15% Central rent growth in 2027. Retail leasing is led by luxury and jewellery flagships on Canton Road (Chow Tai Fook, Rolex). Logistics take-up is mostly relocations (ATL: 166,800 sq ft in Q2).",
   ]),
@@ -192,10 +193,11 @@ def table_sheet(name, rows, headers, widths):
     return sh
 RH = [("Stage","stage"),("Property","property"),("District","district"),("Type","type"),("Borrower / owner","borrower"),("Lender","lender"),("Receivers","receivers"),("Price / status","price"),("Latest update","update"),("Sources","source")]
 table_sheet("Receiverships & distress", RECEIVERSHIP, RH, [("",22),("",40),("",14),("",20),("",30),("",34),("",34),("",18),("",80),("",30)])
-LH = [("Sector","sector"),("Date","date"),("Tenant","tenant"),("Property","property"),("District","district"),("Area","area"),("Notes","notes"),("Sources","source")]
+LH = [("Year","year"),("Sector","sector"),("Date","date"),("Tenant","tenant"),("Property","property"),("District","district"),("Area","area"),("Notes","notes"),("Sources","source")]
 FH = [("Group","group"),("Asset","item"),("Type","kind"),("Size","size"),("Guide / asking","guide"),("Timing / status","timing"),("Notes","notes"),("Sources","source")]
 table_sheet("For sale & upcoming", FOR_SALE, FH, [("",20),("",46),("",30),("",28),("",26),("",34),("",44),("",28)])
-table_sheet("Key leasing deals", LEASING, LH, [("",12),("",22),("",34),("",40),("",14),("",24),("",60),("",30)])
+LEASING.sort(key=lambda r: (-r["year"], -r["sqft"]))
+table_sheet("Key leasing deals", LEASING, LH, [("",12),("",8),("",22),("",34),("",40),("",14),("",24),("",60),("",30)])
 wb.move_sheet("Market commentary", offset=-(len(wb.sheetnames)-2))
 
 notes = wb.create_sheet("Notes & method")
@@ -235,10 +237,10 @@ topbars = "".join(f'<div class="bar"><span class="bl">{badge(d)}{html.escape(d["
 def esc(x): return html.escape(str(x))
 rec_rows = "".join(f'<tr><td>{esc(r["stage"])}</td><td>{badge(r)}<b>{esc(r["property"])}</b><br><small>{esc(r["district"])} · {esc(r["type"])}</small></td><td>{esc(r["borrower"])}<br><small>Lender: {esc(r["lender"])}</small></td><td>{esc(r["receivers"])}</td><td><b>{esc(r["price"])}</b></td><td>{esc(r["update"])}<br><small>{esc(r["source"])}</small></td></tr>' for r in RECEIVERSHIP)
 sale_rows = "".join(f'<tr><td>{esc(r["group"])}</td><td>{badge(r)}<b>{esc(r["item"])}</b><br><small>{esc(r["kind"])}</small></td><td>{esc(r["size"])}</td><td><b>{esc(r["guide"])}</b></td><td>{esc(r["timing"])}</td><td>{esc(r["notes"])}<br><small>{esc(r["source"])}</small></td></tr>' for r in FOR_SALE)
-lease_rows = "".join(f'<tr><td>{esc(r["sector"])}</td><td>{esc(r["date"])}</td><td>{badge(r)}<b>{esc(r["tenant"])}</b></td><td>{esc(r["property"])}<br><small>{esc(r["district"])}</small></td><td>{esc(r["area"])}</td><td>{esc(r["notes"])}<br><small>{esc(r["source"])}</small></td></tr>' for r in LEASING)
+lease_rows = "".join(f'<tr data-y="{r["year"]}" data-s="{esc(r["sector"])}" data-b="{1 if r["badge"] else 0}"><td>{r["year"]}</td><td>{esc(r["sector"])}</td><td>{esc(r["date"])}</td><td>{badge(r)}<b>{esc(r["tenant"])}</b></td><td>{esc(r["property"])}<br><small>{esc(r["district"])}</small></td><td>{esc(r["area"])}</td><td>{esc(r["notes"])}<br><small>{esc(r["source"])}</small></td></tr>' for r in LEASING)
 page = open('/home/user/hk-2026-deals/template.html').read()
 page = (page.replace("__DATA__", data_js).replace("__BARS__", bars + ytd).replace("__YEAROPTS__", "".join(f"<option>{y}</option>" for y in YEARS)).replace("__KPIS__", kpis)
             .replace("__COMM__", comm).replace("__HEADLINE__", html.escape(HEADLINE)).replace("__TOP__", topbars)
-            .replace("__N__", str(len(DEALS))).replace("__NNEW__", str(N_NEW)).replace("__REC__", rec_rows).replace("__LEASE__", lease_rows).replace("__SALE__", sale_rows))
+            .replace("__N__", str(len(DEALS))).replace("__NNEW__", str(N_NEW)).replace("__REC__", rec_rows).replace("__LEASE__", lease_rows).replace("__LEASEYEARS__", "".join(f"<option>{y}</option>" for y in sorted({r["year"] for r in LEASING}, reverse=True))).replace("__LEASESECS__", "".join(f"<option>{s}</option>" for s in sorted({r["sector"] for r in LEASING}))).replace("__SALE__", sale_rows))
 open('/home/user/hk-2026-deals/index.html','w').write(page)
 print("ok", len(DEALS))

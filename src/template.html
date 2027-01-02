@@ -139,7 +139,14 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band" id="leasing" style="background:var(--panel)">
   <div class="wrap">
     <h2>Key leasing deals</h2>
-    <div class="scroll"><table class="stack wide"><thead><tr><th>Sector</th><th>Date</th><th>Tenant</th><th>Property</th><th>Area</th><th>Notes</th></tr></thead><tbody>__LEASE__</tbody></table></div>
+    <div class="tools">
+      <input id="lq" type="search" placeholder="Search tenant, building, district…" aria-label="Search leasing deals">
+      <select id="lyr" aria-label="Year"><option value="">All years</option>__LEASEYEARS__</select>
+      <select id="lsec" aria-label="Sector"><option value="">All sectors</option>__LEASESECS__</select>
+      <label><input type="checkbox" id="lnew"> New &amp; updated only</label>
+      <span class="count" id="lcnt"></span>
+    </div>
+    <div class="scroll"><table class="stack wide" id="lt"><thead><tr><th>Year</th><th>Sector</th><th>Date</th><th>Tenant</th><th>Property</th><th>Area</th><th>Notes</th></tr></thead><tbody>__LEASE__</tbody></table></div>
   </div>
 </section>
 <footer class="band dark" id="method">
@@ -175,6 +182,15 @@ document.querySelectorAll('th button').forEach(b => b.addEventListener('click', 
   b.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending'); draw();
 }));
 q.addEventListener('input', draw); sec.addEventListener('change', draw); document.getElementById('onlynew').addEventListener('change', draw); document.getElementById('yr').addEventListener('change', draw);
+function ldraw() {
+  const t = document.getElementById('lq').value.trim().toLowerCase(), y = document.getElementById('lyr').value,
+        s = document.getElementById('lsec').value, nw = document.getElementById('lnew').checked;
+  const rows = document.querySelectorAll('#lt tbody tr'); let n = 0;
+  rows.forEach(r => { const ok = (!y || r.dataset.y === y) && (!s || r.dataset.s === s) && (!nw || r.dataset.b === '1') && (!t || r.textContent.toLowerCase().includes(t));
+    r.hidden = !ok; if (ok) n++; });
+  document.getElementById('lcnt').textContent = n + ' of ' + rows.length + ' leases';
+}
+['lq','lyr','lsec','lnew'].forEach(id => document.getElementById(id).addEventListener(id === 'lq' ? 'input' : 'change', ldraw)); ldraw();
 draw();
 }
 </script>
